@@ -106,7 +106,7 @@ function ,,,() {
   trap 'return 130' INT
   {
     # カウントダウンの終了に合わせてスリープ抑止を解除する。
-    caffeinate -dimsu zsh -f -c '
+    caffeinate -ims zsh -f -c '
       total=$1
       remaining=$total
       printf "no sleep for %d/%d minutes ..." "$remaining" "$total"
