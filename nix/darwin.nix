@@ -27,6 +27,11 @@
 
   system.primaryUser = username;
 
+  environment.variables = {
+    EDITOR = "vim";
+    VISUAL = "vim";
+  };
+
   environment.systemPackages = import ./packages.nix {
     inherit pkgs;
   };

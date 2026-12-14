@@ -3,6 +3,12 @@ export CLICOLOR=1
 typeset -U path
 path=("$HOME/bin" $path)
 
+# nix-darwin の切り替え前の環境を引き継いだ場合も Vim を使う。
+if [[ ${EDITOR:-} == nano && -z ${VISUAL:-} ]]; then
+  export EDITOR=vim
+  export VISUAL=vim
+fi
+
 if command -v mise >/dev/null 2>&1; then
   eval "$(mise activate zsh)"
 fi
